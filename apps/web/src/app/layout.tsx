@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import NavbarAuth from "@/components/NavbarAuth";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -30,12 +31,7 @@ export default function RootLayout({
               <Link href="/pricing" className="hover:text-zinc-100 transition">
                 Pricing
               </Link>
-              <Link
-                href="/pricing"
-                className="rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 transition"
-              >
-                Get Alerts
-              </Link>
+              <NavbarAuth />
             </nav>
           </div>
         </header>
@@ -43,7 +39,7 @@ export default function RootLayout({
         {/* Page Content */}
         <div className="flex-1">{children}</div>
 
-        {/* Shared KYC-Compliant Footer */}
+        {/* Shared Legal Footer */}
         <footer className="border-t border-zinc-900 mt-16">
           <div className="mx-auto flex max-w-5xl flex-col sm:flex-row items-center justify-between gap-4 px-4 py-8 text-xs text-zinc-500">
             <p>© {new Date().getFullYear()} Vercleft. All rights reserved.</p>
