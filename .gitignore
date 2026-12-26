@@ -1,0 +1,22 @@
+﻿# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Next.js / pnpm
+node_modules/
+.next/
+out/
+.pnpm-store/
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
