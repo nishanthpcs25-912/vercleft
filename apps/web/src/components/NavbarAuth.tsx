@@ -2,24 +2,29 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
 
-export default function NavbarAuth() {
+export function NavbarAuth() {
+  const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const supabase = getSupabase();
-    if (!supabase) return;
-
     let active = true;
-    supabase.auth.getSession().then(({ data }) => {
-      if (active) setEmail(data.session?.user?.email ?? null);
+
+    supabase.auth.getUser().then(({ data }) => {
+      if (!active) return;
+      setEmail(data.user?.email ?? null);
+      setReady(true);
     });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (active) setEmail(session?.user?.email ?? null);
+      setEmail(session?.user?.email ?? null);
+      setReady(true);
     });
 
     return () => {
@@ -28,29 +33,32 @@ export default function NavbarAuth() {
     };
   }, []);
 
-  const handleSignOut = async () => {
+  async function handleSignOut() {
     const supabase = getSupabase();
-    if (!supabase) return;
     await supabase.auth.signOut();
     setEmail(null);
-  };
+    router.replace("/");
+  }
+
+  if (!ready) {
+    return <div className="h-8 w-20 rounded-md bg-zinc-900 animate-pulse" />;
+  }
 
   if (email) {
     return (
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5">
         <Link
-          href="/login"
-          className="hidden sm:inline text-xs text-zinc-300 hover:text-zinc-100 transition"
-          title={email}
+          href="/dashboard"
+          className="rounded-md bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-200 transition"
         >
-          {email}
+          Dashboard
         </Link>
         <button
           type="button"
           onClick={handleSignOut}
-          className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-zinc-500 transition cursor-pointer"
+          className="rounded-md border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-500 hover:text-zinc-100 transition"
         >
-          Sign Out
+          Sign out
         </button>
       </div>
     );
@@ -59,9 +67,11 @@ export default function NavbarAuth() {
   return (
     <Link
       href="/login"
-      className="rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 transition"
+      className="rounded-md border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-100 hover:border-zinc-500 transition"
     >
-      Sign In
+      Sign in
     </Link>
   );
 }
+
+export default NavbarAuth;
