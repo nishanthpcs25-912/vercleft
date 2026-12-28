@@ -49,7 +49,7 @@ export default function DashboardClient() {
       .from("catalog_diffs")
       .select("*")
       .in(DB_COLS.diffSourceFk, Array.from(ids))
-      .order("created_at", { ascending: false })
+      .order("detected_at", { ascending: false })
       .limit(50);
 
     if (error) {
@@ -81,7 +81,7 @@ export default function DashboardClient() {
 
       const [profileRes, sourcesRes, stackRes] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
-        supabase.from("catalog_sources").select("*").order("name", { ascending: true }),
+        supabase.from("catalog_sources").select("*").order("display_name", { ascending: true }),
         supabase.from("user_stacks").select("*").eq("user_id", user.id),
       ]);
 
@@ -178,7 +178,7 @@ export default function DashboardClient() {
 
     // Match against catalog_sources by package_name, slug, or name
     const matched = sources.filter((src) => {
-      const candidates = [src.package_name, src.slug, src.name]
+      const candidates = [src.package_name, src.slug, src.display_name]
         .filter(Boolean)
         .map((v) => String(v).toLowerCase());
       return parsedNames.some((dep) => candidates.includes(dep));
@@ -311,7 +311,7 @@ export default function DashboardClient() {
                     <div className="min-w-0 pr-3">
                       <div className="flex items-center gap-2">
                         <span className="font-medium text-zinc-100 truncate">
-                          {src.name}
+                          {src.display_name}
                         </span>
                         <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono uppercase text-zinc-400">
                           {src.ecosystem}
@@ -405,7 +405,7 @@ export default function DashboardClient() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-zinc-100 text-sm">
-                          {src?.name ?? "Tracked Source"}
+                          {src?.display_name ?? "Tracked Source"}
                         </span>
                         {diff.version_tag && (
                           <span className="rounded bg-zinc-800 px-2 py-0.5 font-mono text-[11px] text-zinc-300">

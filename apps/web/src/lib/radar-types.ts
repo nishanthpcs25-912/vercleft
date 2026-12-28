@@ -17,7 +17,7 @@ export interface ProfileRow {
 export interface CatalogSource {
   id: string;
   slug: string;
-  name: string;
+  display_name: string;
   ecosystem: Ecosystem | string;
   package_name?: string | null;
   source_url?: string | null;
