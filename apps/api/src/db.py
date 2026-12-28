@@ -81,7 +81,8 @@ class SupabaseAPIClient:
         params: dict[str, str] = {
             "select": "id,slug,display_name,ecosystem,package_name,source_url",
             "order": "display_name.asc",
-}        if source_ids is not None:
+        }
+        if source_ids is not None:
             if not source_ids:
                 return []
             params["id"] = f"in.({','.join(source_ids)})"

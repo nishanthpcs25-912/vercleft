@@ -42,7 +42,7 @@ def _attach_source_meta(
         enriched.append(
             {
                 **d,
-                "source_name": src.get("display_name") if src else None
+                "source_name": src.get("display_name") if src else None,
                 "source_slug": src["slug"] if src else None,
                 "ecosystem": src["ecosystem"] if src else None,
             }
