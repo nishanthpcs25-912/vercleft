@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: vercleft-mcp
+Version: 0.1.0
+Summary: Open-source MCP server for Vercleft — Stack-Aware Breaking Change & Pricing Radar.
+Requires-Python: >=3.10
+Requires-Dist: mcp>=1.2.0
+Requires-Dist: httpx>=0.28.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.0; extra == "dev"

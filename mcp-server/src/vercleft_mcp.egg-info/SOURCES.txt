@@ -1,0 +1,11 @@
+pyproject.toml
+src/vercleft_mcp/__init__.py
+src/vercleft_mcp/client.py
+src/vercleft_mcp/server.py
+src/vercleft_mcp.egg-info/PKG-INFO
+src/vercleft_mcp.egg-info/SOURCES.txt
+src/vercleft_mcp.egg-info/dependency_links.txt
+src/vercleft_mcp.egg-info/entry_points.txt
+src/vercleft_mcp.egg-info/requires.txt
+src/vercleft_mcp.egg-info/top_level.txt
+tests/test_mcp.py

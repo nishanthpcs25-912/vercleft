@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vercleft-mcp"
+version = "0.1.0"
+description = "Open-source MCP server for Vercleft — Stack-Aware Breaking Change & Pricing Radar."
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=2.0.0,<3.0.0",
+  "httpx>=0.28.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0"]
+
+[project.scripts]
+vercleft-mcp = "vercleft_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

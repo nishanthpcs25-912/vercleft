@@ -1,0 +1,2 @@
+[console_scripts]
+vercleft-mcp = vercleft_mcp.server:main
