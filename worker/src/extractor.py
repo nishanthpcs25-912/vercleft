@@ -42,7 +42,7 @@ def extract_structured_diffs(
     source_type: str,
     diff_text: str,
     api_key: str | None = None,
-    model: str = "gemini-2.5-flash",
+    model: str = "gemini-3.5-flash-lite",
     genai_client: Any | None = None,
 ) -> DiffExtractionResult:
     """Stage 2: Ask Gemini Flash to turn a Stage-1 unified diff into structured risk alerts."""

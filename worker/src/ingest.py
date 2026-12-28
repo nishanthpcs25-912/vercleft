@@ -1,3 +1,4 @@
+from src.notifier import fan_out_diffs
 import argparse
 import asyncio
 import logging
@@ -118,8 +119,9 @@ async def process_source(
 
     if dry_run:
         log.info("[DRY-RUN] Would insert %d diffs for %s", len(rows_to_insert), name)
-    else:
+    else:        
         inserted = await db.insert_diffs(rows_to_insert)
+        await fan_out_diffs(db, source_id, name, inserted)
         await db.update_source_state(
             source_id, content_hash=new_hash, clean_text=clean_text
         )
