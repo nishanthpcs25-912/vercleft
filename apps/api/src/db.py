@@ -78,8 +78,10 @@ class SupabaseAPIClient:
             return [str(r[fk]) for r in resp.json() if r.get(fk)]
 
     async def get_catalog_sources(self, source_ids: list[str] | None = None) -> list[dict[str, Any]]:
-        params: dict[str, str] = {"select": "id,slug,name,ecosystem,package_name,source_url", "order": "name.asc"}
-        if source_ids is not None:
+        params: dict[str, str] = {
+            "select": "id,slug,display_name,ecosystem,package_name,source_url",
+            "order": "display_name.asc",
+}        if source_ids is not None:
             if not source_ids:
                 return []
             params["id"] = f"in.({','.join(source_ids)})"
@@ -104,7 +106,7 @@ class SupabaseAPIClient:
         fk = API_COLS["diff_source_fk"]
         params: dict[str, str] = {
             "select": "*",
-            "order": "created_at.desc",
+            "order": "detected_at.desc",
             "limit": str(max(1, min(limit, 100))),
         }
         if source_ids is not None:

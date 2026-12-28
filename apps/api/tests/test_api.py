@@ -13,7 +13,7 @@ class FakeDB:
             {
                 "id": "src-1",
                 "slug": "nextjs",
-                "name": "Next.js",
+                "display_name": "Next.js",
                 "ecosystem": "npm",
                 "package_name": "next",
                 "source_url": "https://github.com/vercel/next.js/releases",
@@ -71,6 +71,7 @@ def test_radar_and_diffs_with_authenticated_key():
     data = radar.json()
     assert data["tracked_count"] == 1
     assert data["diffs"][0]["source_slug"] == "nextjs"
+    assert data["diffs"][0]["source_name"] == "Next.js"
 
     filtered = client.get("/v1/diffs?source=next&severity=critical")
     assert filtered.status_code == 200
