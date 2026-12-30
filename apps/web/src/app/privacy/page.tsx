@@ -26,7 +26,7 @@ export default function PrivacyPage() {
         <h2 className="text-lg font-semibold text-zinc-100">3. Data Deletion</h2>
         <p>
           We never sell user data. You may request full deletion of your account and
-          associated stack monitors at any time by emailing support@vercleft.dev.
+          associated stack monitors at any time by emailing nayo.horizon@gmail.com.
         </p>
       </section>
     </main>

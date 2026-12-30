@@ -25,7 +25,7 @@ export default function RefundPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-semibold text-zinc-100">3. How to Request a Refund</h2>
         <p>
-          Email support@vercleft.dev with your account email and payment transaction ID.
+          Email nayo.horizon@gmail.com with your account email and payment transaction ID.
           Approved refunds are processed back to the original payment method within 5–7
           business days.
         </p>

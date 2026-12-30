@@ -1,5 +1,5 @@
 "use client";
-
+import ApiKeysPanel from "@/components/ApiKeysPanel";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -458,6 +458,7 @@ export default function DashboardClient() {
           )}
         </section>
       </div>
+      {userId && <ApiKeysPanel userId={userId} />}
     </div>
   );
 }
