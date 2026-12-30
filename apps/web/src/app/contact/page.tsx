@@ -10,8 +10,8 @@ export default function ContactPage() {
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-3">
         <p>
           <span className="font-semibold text-zinc-100">Support Email: </span>
-          <a href="mailto:stv028427@gmail.com" className="text-emerald-400 hover:underline">
-            stv028427@gmail.com
+          <a href="mailto:nayo.horizon@gmail.com" className="text-emerald-400 hover:underline">
+            nayo.horizon@gmail.com
           </a>
         </p>
         <p>
